@@ -1,35 +1,120 @@
-# QA Automation Portfolio — Playwright + TypeScript
+# QA Automation Portfolio
 
-A small, runnable portfolio project demonstrating UI automation, API testing,
-reliable selectors, assertions, failure artifacts, and CI execution.
+A hands-on QA Automation project demonstrating modern UI and API testing practices using Playwright and TypeScript.
 
-## Prerequisites
-- Node.js 22 LTS (or a current supported LTS)
-- Git
+## Overview
 
-## Run locally
+This project demonstrates automated software testing through browser-based UI tests and REST API validation. It includes a local demo application, reusable test configuration, automated reporting, and a GitHub Actions CI workflow.
+
+## Technology Stack
+
+- **Language:** TypeScript
+- **Automation Framework:** Playwright
+- **Runtime:** Node.js
+- **API Testing:** Playwright APIRequest
+- **UI Testing:** Playwright Browser Automation
+- **Version Control:** Git / GitHub
+- **CI/CD:** GitHub Actions
+
+## Project Structure
+
+```text
+qa-automation-portfolio/
+├── .github/
+│   └── workflows/
+│       └── tests.yml
+├── demo/
+│   └── server.js
+├── tests/
+│   ├── api/
+│   │   └── users.spec.ts
+│   └── ui/
+│       └── login.spec.ts
+├── .gitignore
+├── package.json
+├── package-lock.json
+├── playwright.config.ts
+└── README.md
+```
+
+## Automated Test Coverage
+
+### API Testing
+- Health endpoint validation
+- User endpoint response validation
+- Missing user / HTTP 404 validation
+
+### UI Testing
+- Successful login scenario
+- Invalid credentials scenario
+- Page title and accessible label validation
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Danny055/qa-automation-portfolio.git
+```
+
+Navigate into the project:
+
+```bash
+cd qa-automation-portfolio
+```
+
+Install dependencies:
+
 ```bash
 npm install
+```
+
+Install Playwright Chromium:
+
+```bash
 npx playwright install chromium
+```
+
+## Running Tests
+
+Execute the complete test suite:
+
+```bash
 npm test
 ```
 
-The Playwright webServer setting starts a tiny local demo application automatically.
-No external service or credentials are required.
+Run tests with the Playwright UI:
 
-## What's covered
-- UI: valid/invalid sign-in flows and accessible form labels
-- API: health check, response schema, and not-found behavior
-- Reliability: isolated tests, role/label selectors, trace and screenshot on failure
-- CI: GitHub Actions workflow runs the suite on pushes and pull requests
+```bash
+npm run test:ui
+```
 
-## Suggested next improvements
-1. Add environment-based configuration for dev/staging URLs.
-2. Add fixtures and page objects when the UI grows.
-3. Add schema validation and negative API cases.
-4. Add database assertions using a disposable test database.
-5. Publish the repository and attach a passing CI badge.
+Generate and view the HTML report:
 
-## Portfolio note
-This is a demonstration project, not production experience. Extend it with a short
-test strategy, risk-based coverage rationale, and a sample defect report.
+```bash
+npx playwright show-report
+```
+
+## Test Results
+
+**Initial execution: 6 tests passed**
+
+| Test Category | Tests | Result |
+|---|---:|---|
+| API Testing | 3 | Passed |
+| UI Testing | 3 | Passed |
+| Total | 6 | Passed |
+
+## CI/CD
+
+A GitHub Actions workflow is included to execute the automated test suite as part of the repository's CI pipeline.
+
+## Author
+
+**Danny055**
+
+GitHub: https://github.com/Danny055
+
+---
+
+This project is actively being expanded to demonstrate additional automation frameworks, API testing strategies, and enterprise-level QA practices.
