@@ -1,5 +1,17 @@
+# Java / Maven
+java-automation/target/
+java-automation/screenshots/
+*.class
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Node
 node_modules/
 playwright-report/
 test-results/
-.DS_Store
+
+# Environment
 .env
