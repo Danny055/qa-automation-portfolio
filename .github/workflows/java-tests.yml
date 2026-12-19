@@ -47,7 +47,7 @@ jobs:
 
       - name: Run Java tests
         working-directory: java-automation
-        run: ./mvnw --batch-mode --no-transfer-progress test
+        run: bash ./mvnw --batch-mode --no-transfer-progress test
 
       - name: Upload Maven test reports
         if: always()
